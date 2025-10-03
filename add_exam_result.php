@@ -1,0 +1,36 @@
+<?php
+require("connect_db.php");
+$course_code = isset($_GET["course_code"]) ? $_GET["course_code"] : null;
+
+// ตรวจสอบว่ามีค่า course_code มั้ย
+if (!$course_code) {
+    die("กรุณาระบุค่า course_code ใน URL เช่น ?course_code=01204113");
+}
+if (!$course_code) {
+    die("กรุณาระบุค่า course_code ใน URL เช่น ?course_code=01204271");
+}
+
+// ดึงรายชื่อนักศึกษาทั้งหมด
+$sql = "SELECT student_code, student_name FROM student";
+$result = mysqli_query($conn, $sql);
+
+echo "<center>";
+echo "<form action='save_add_exam_result.php' method='post'>";
+echo "<table border=1 width=40%>";
+echo "<tr><td>Course Code:</td><td><input type='text' name='course_code' readonly value='$course_code' /></td></tr>";
+
+// Dropdown for Student Code
+echo "<tr><td>Student Code:</td><td>";
+echo "<select name='student_code'>";
+while($row = mysqli_fetch_assoc($result)) {
+    echo "<option value='".$row['student_code']."'>".$row['student_code']." - ".$row['student_name']."</option>";
+}
+echo "</select>";
+echo "</td></tr>";
+
+echo "<tr><td>Point:</td><td><input type='text' name='point' /></td></tr>";
+echo "<tr><td colspan=2><center><input type='submit' value='Submit' /></center></td></tr>";
+echo "</table>";
+echo "</form>";
+echo "</center>";
+?>
