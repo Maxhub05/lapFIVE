@@ -1,7 +1,7 @@
 <?php
 require("connect_db.php");
 $course_code = isset($_GET["course_code"]) ? $_GET["course_code"] : null;
-
+$selected_student_code = isset($_POST["student_code"]) ? $_POST["student_code"] : null;
 // ตรวจสอบว่ามีค่า course_code มั้ย
 if (!$course_code) {
     die("กรุณาระบุค่า course_code ใน URL เช่น ?course_code=01204113");
@@ -23,7 +23,11 @@ echo "<tr><td>Course Code:</td><td><input type='text' name='course_code' readonl
 echo "<tr><td>Student Code:</td><td>";
 echo "<select name='student_code'>";
 while($row = mysqli_fetch_assoc($result)) {
-    echo "<option value='".$row['student_code']."'>".$row['student_code']." - ".$row['student_name']."</option>";
+    $student_code = $row['student_code'];
+    $student_name = $row['student_name'];
+    $selected_attr = ($student_code == $selected_student_code) ? " selected" : "";
+    
+    echo "<option value='$student_code'$selected_attr>$student_code - $student_name</option>";
 }
 echo "</select>";
 echo "</td></tr>";
